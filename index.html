@@ -941,19 +941,22 @@ var at=[0,1.2,2.2,3.2],cur=-1;
 function ambAt(t){var i=0,k;for(k=0;k<at.length;k++){if(t>=at[k])i=k}
  if(i!==cur){cur=i;for(k=0;k<amb.length;k++){amb[k].classList.toggle('on',k===i)}}}
 ambAt(0);
-if(RM)return;
 function go(){if(play)play.hidden=true;try{var p=v.play();if(p&&p.catch)p.catch(function(){if(play)play.hidden=false})}catch(e){if(play)play.hidden=false}}
 v.addEventListener('timeupdate',function(){ambAt(v.currentTime)});
 v.addEventListener('playing',function(){if(play)play.hidden=true});
 v.addEventListener('ended',function(){ambAt(v.duration)});
 if(play)play.addEventListener('click',go);
-document.addEventListener('qeb:opening',go,{once:true});
-if(!document.getElementById('intro'))setTimeout(go,60);
-var rep=document.getElementById('freplay');
-if(rep)rep.addEventListener('click',function(e){e.preventDefault();
+if(!RM){
+ document.addEventListener('qeb:opening',go,{once:true});
+ if(!document.getElementById('intro'))setTimeout(go,60);
+}
+document.addEventListener('click',function(e){
+ if(!e.target.closest||!e.target.closest('#freplay'))return;
+ e.preventDefault();
  var d=document.documentElement,o=d.style.scrollBehavior;d.style.scrollBehavior='auto';window.scrollTo(0,0);d.style.scrollBehavior=o;
  try{v.currentTime=0}catch(err){}
- cur=-1;ambAt(0);go()});
+ cur=-1;ambAt(0);go();
+});
 })()</script>
 
 <section class="hero" id="h">

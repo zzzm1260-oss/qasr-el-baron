@@ -1107,7 +1107,7 @@ color:#e8c994;opacity:.72;text-shadow:0 1px 10px rgba(8,5,2,.9),0 0 18px rgba(8,
 
 
   if(RM){still();paint(1)}
-  else if(noScrub){fallback()}
+  else if(noScrub){still()}
   else{
     v.muted=true;
     /* merge: no visible play/pause flash - a seek to the first frame is enough to get it decoded */
@@ -1115,9 +1115,10 @@ color:#e8c994;opacity:.72;text-shadow:0 1px 10px rgba(8,5,2,.9),0 0 18px rgba(8,
     wd=setTimeout(function(){if(!ready)fallback()},12000);
     /* merge: a link too slow to fill the film in 3.5 s gets the still, not a film that stops after a second */
     setTimeout(function(){
-      if(noScrub||!ready)return;
+      if(noScrub)return;
       var e=0;try{for(var i=0;i<v.buffered.length;i++)e=Math.max(e,v.buffered.end(i))}catch(err){}
-      if(e<1.6){fallback()}
+      /* not even usable, or less than 1.6 s of film in hand: the still page beats a film that stops */
+      if(!ready||e<1.6){fallback()}
     },3500);
   }
   onScroll();

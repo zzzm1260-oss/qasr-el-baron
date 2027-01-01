@@ -972,8 +972,9 @@ box-shadow:inset 0 0 22px rgba(255,190,120,.10),0 8px 22px rgba(0,0,0,.26)}
     if(c.saveData||/2g|3g/i.test(et)){noScrub=true}
     else{
       /* merge: intro.mp4 was never sent; the 1080 file is the intro at every width */
-      /* merge: phones decode a 720x1280 copy; the 1080 file is for wide screens */
-      var pick=(CLIP==='intro'?((window.innerWidth||0)<=820?'intro-720.mp4':'intro-1080.mp4'):(px>=1700?CLIP+'.mp4':'intro-1080.mp4'));
+      /* merge: his sharp 1080 film on a fast link, the 720 copy only when the connection is slow */
+      var fast=!/3g|2g/i.test(et);
+      var pick=(CLIP==='intro'?(((window.innerWidth||0)>820||fast)?'intro-1080.mp4':'intro-720.mp4'):(px>=1700?CLIP+'.mp4':'intro-1080.mp4'));
       if(v.getAttribute('src')!==pick)v.src=pick;
     }
   }catch(e){}

@@ -984,7 +984,7 @@ color:#e8c994;opacity:.72;text-shadow:0 1px 10px rgba(8,5,2,.9),0 0 18px rgba(8,
     var dl=(typeof c.downlink==='number')?c.downlink:null;
     var rtt=(typeof c.rtt==='number')?c.rtt:null;
     /* merge: weak or metered -> the still page. effectiveType alone missed his link, so downlink and rtt too */
-    if(c.saveData||/2g|3g/i.test(et)||(dl!==null&&dl<1.6)||(rtt!==null&&rtt>450)){noScrub=true}
+    if(c.saveData||/2g|3g/i.test(et)||(dl!==null&&dl>0&&dl<1.6)||(rtt!==null&&rtt>450)){noScrub=true}
     else{
       /* merge: intro.mp4 was never sent; the 1080 file is the intro at every width */
       /* merge: the scrub runs on the light copy, the sharp 1080 frame is drawn once the film rests */

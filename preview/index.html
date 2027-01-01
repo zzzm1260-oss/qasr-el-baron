@@ -876,6 +876,28 @@ header.sc{position:fixed;inset-block-start:0;inset-inline:0;padding-inline:max(1
 /* merge: no floating button on top of an open sheet or the cart */
 html.lock .wafab{opacity:0;transform:scale(.7);visibility:hidden;pointer-events:none}
 </style>
+<style>
+/* --- the hall reads: chandelier light, a warm floor pool, edges held down --- */
+.fstage>.hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;display:block!important;
+background:
+radial-gradient(38% 17% at 50% 22%,rgba(255,220,164,.42),rgba(255,198,128,.14) 50%,rgba(255,198,128,0) 78%),
+radial-gradient(58% 22% at 50% 88%,rgba(255,210,156,.26),rgba(255,198,128,.08) 56%,rgba(255,198,128,0) 82%),
+radial-gradient(120% 90% at 50% 44%,rgba(132,82,40,.30),rgba(126,78,38,.10) 58%,rgba(126,78,38,0) 86%)}
+.fstage>.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+background:
+radial-gradient(62% 34% at 50% 50%,rgba(11,7,3,.66),rgba(11,7,3,.34) 56%,rgba(11,7,3,0) 84%),
+radial-gradient(54% 15% at 50% 37%,rgba(11,7,3,.52),rgba(11,7,3,.14) 70%,rgba(11,7,3,0) 92%),
+linear-gradient(180deg,rgba(11,7,3,.62) 0%,rgba(11,7,3,.24) 15%,rgba(11,7,3,0) 33%,rgba(11,7,3,0) 74%,rgba(11,7,3,.42) 90%,rgba(11,7,3,.58) 100%),
+radial-gradient(128% 82% at 50% 50%,rgba(11,7,3,0) 44%,rgba(11,7,3,.52) 100%)}
+/* --- the type belongs to the light: a warm halo instead of a dark drop --- */
+.fstage>.hero h1{text-shadow:0 1px 3px rgba(8,5,2,.55),0 5px 16px rgba(8,5,2,.38);
+filter:drop-shadow(0 0 14px rgba(255,192,112,.10))}
+.fstage>.hero .hsub{color:#f4e3c1;text-shadow:0 1px 4px rgba(8,5,2,.85),0 2px 14px rgba(8,5,2,.6)}
+.fstage>.hero .hbtn .cta{box-shadow:0 10px 28px rgba(255,176,86,.20),0 3px 12px rgba(0,0,0,.42)}
+.fstage>.hero .cta.ghost{background:rgba(26,15,7,.36);border-color:rgba(228,192,128,.55);color:#f6e6c6;
+box-shadow:inset 0 0 22px rgba(255,190,120,.10),0 8px 22px rgba(0,0,0,.26)}
+.fstage>.hero .hreplay{color:#e9cd97;text-shadow:0 1px 10px rgba(8,5,2,.9);border-bottom-color:rgba(233,205,151,.42)}
+</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>

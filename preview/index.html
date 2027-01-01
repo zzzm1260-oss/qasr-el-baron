@@ -888,6 +888,16 @@ color:#e8c994;pointer-events:none;transition:opacity .4s;filter:drop-shadow(0 2p
 .ffcue svg{width:26px;height:26px;animation:chev 1.7s var(--ease) infinite}
 @keyframes chev{0%{transform:translateY(5px);opacity:.3}50%{transform:translateY(-5px);opacity:1}100%{transform:translateY(5px);opacity:.3}}
 @media (prefers-reduced-motion:reduce){.ffcue svg{animation:none}}
+
+/* hero content over the film's last frame */
+.fstage>.hero{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:1fr;align-content:center;justify-items:center;
+min-height:0;height:100%;margin:0;padding:calc(58px + env(safe-area-inset-top,0px)) 22px calc(76px + env(safe-area-inset-bottom,0px));
+border-bottom:0;background:none!important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s}
+.fstage>.hero.on{opacity:1;visibility:visible;pointer-events:auto}
+.fstage>.hero::before,.fstage>.hero .hbg,.fstage>.hero .bfs,.fstage>.hero .art{display:none!important}
+.fstage>.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(76% 54% at 50% 52%,rgba(13,7,3,.74),rgba(13,7,3,.44) 58%,rgba(13,7,3,0) 84%)}
+.fstage>.hero h1{text-shadow:0 2px 18px rgba(13,7,3,.8),0 0 40px rgba(13,7,3,.55)}
 </style>
 </head>
 <body>
@@ -910,6 +920,16 @@ color:#e8c994;pointer-events:none;transition:opacity .4s;filter:drop-shadow(0 2p
       muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
     <div class="fscrim" aria-hidden="true"></div>
     <div class="fbar" id="fbar" aria-hidden="true"><i id="fbarin"></i></div>
+    <section class="hero" id="h">
+  <div class="hbg" aria-hidden="true"></div>
+  <div class="art" aria-hidden="true"><img class="hero-mark" alt=""></div>
+  <div class="hc">
+    <h1>قهوتك تبدأ<br>من قصر البارون</h1>
+    <p class="hsub" id="hsub"></p>
+    <div class="hbtn"><a class="cta" href="#shop">تسوّق الآن<svg class="ic ar" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="cta ghost" id="quiz" type="button"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>ساعدني أختار</button></div>
+    <button class="hreplay" type="button" id="freplay"><span aria-hidden="true" style="font-size:15px;line-height:1">↺</span> شوف المقدمة تاني</button>
+  </div>
+</section>
     <div class="ffcue" id="ffcue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.5l6-6 6 6"/></svg></div>
   </div>
 </section>
@@ -917,6 +937,7 @@ color:#e8c994;pointer-events:none;transition:opacity .4s;filter:drop-shadow(0 2p
 (function(){
   var film=document.getElementById('film'),v=document.getElementById('fv');
   var cue=document.getElementById('ffcue'),bar=document.getElementById('fbar'),barIn=document.getElementById('fbarin');
+  var heroEl=document.getElementById('h');
   var cv=document.getElementById('fc'),ctx=cv.getContext('2d');
   /* merge: no video yet (or not decoded) -> paint the poster frame, never an empty stage */
   var pimg=null,pok=false;
@@ -959,7 +980,7 @@ color:#e8c994;pointer-events:none;transition:opacity .4s;filter:drop-shadow(0 2p
   }
   function clamp(x,a,b){return x<a?a:x>b?b:x}
   function still(){noScrub=true;ready=false;if(wd){clearTimeout(wd);wd=0}
-    film.classList.add('noscrub');if(bar)bar.classList.remove('on');try{v.pause()}catch(e){}drawStill()}
+    film.classList.add('noscrub');if(bar)bar.classList.remove('on');try{v.pause()}catch(e){}drawStill();if(heroEl)heroEl.classList.add('on')}
   function fallback(){if(noScrub)return;still()}
   function progress(){var r=film.getBoundingClientRect(),total=Math.max(1,r.height-vh());return clamp(-r.top/total,0,1)}
   function apply(){
@@ -991,6 +1012,7 @@ color:#e8c994;pointer-events:none;transition:opacity .4s;filter:drop-shadow(0 2p
 
   function paint(p){
     var k=Math.min(p/0.86,1);
+    if(heroEl)heroEl.classList.toggle('on',noScrub||p>=0.78);
     if(barIn)barIn.style.width=(k*100).toFixed(1)+'%';
     if(cue)cue.style.opacity=(noScrub||p>0.02)?'0':'1';
   }
@@ -1023,16 +1045,7 @@ color:#e8c994;pointer-events:none;transition:opacity .4s;filter:drop-shadow(0 2p
 <script>(function(){var r=document.getElementById('freplay');if(!r)return;
 r.addEventListener('click',function(e){e.preventDefault();window.scrollTo(0,0)});})()</script>
 
-<section class="hero" id="h">
-  <div class="hbg" aria-hidden="true"></div>
-  <div class="art" aria-hidden="true"><img class="hero-mark" alt=""></div>
-  <div class="hc">
-    <h1>قهوتك تبدأ<br>من قصر البارون</h1>
-    <p class="hsub" id="hsub"></p>
-    <div class="hbtn"><a class="cta" href="#shop">تسوّق الآن<svg class="ic ar" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="cta ghost" id="quiz" type="button"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>ساعدني أختار</button></div>
-    <button class="hreplay" type="button" id="freplay"><span aria-hidden="true" style="font-size:15px;line-height:1">↺</span> شوف المقدمة تاني</button>
-  </div>
-</section>
+
 
 <section class="stack" id="roast" aria-label="درجات التحميص">
   <div class="stick">

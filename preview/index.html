@@ -872,6 +872,10 @@ html.infilm header{transform:translateY(-110%)!important;opacity:0!important;poi
 /* the site adds .sc to the header on scroll, and .sc alone flips it to position:relative */
 header.sc{position:fixed;inset-block-start:0;inset-inline:0;padding-inline:max(18px,calc(50% - 520px))}
 </style>
+<style>
+/* merge: no floating button on top of an open sheet or the cart */
+html.lock .wafab{opacity:0;transform:scale(.7);visibility:hidden;pointer-events:none}
+</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
@@ -1450,7 +1454,7 @@ $('#quiz').addEventListener('click',quiz);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(CONFIG.reviews.length){$('#revgrid').innerHTML=CONFIG.reviews.map(r=>`<figure class="rvc"><p>${esc(r.text)}</p><footer>${esc(r.name)}</footer></figure>`).join('');$('#rev').hidden=false}
 document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+CONFIG.whatsapp)});
-if(matchMedia('(max-width:700px)').matches&&'IntersectionObserver' in window){const f=document.querySelector('.wafab'),t=document.querySelector('.tools');new IntersectionObserver(es=>f.classList.toggle('off',es[0].isIntersecting)).observe(t)}
+if(matchMedia('(max-width:700px)').matches&&'IntersectionObserver' in window){const f=document.querySelector('.wafab'),ts=[document.querySelector('.tools'),document.querySelector('.brew .rows')].filter(Boolean),vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)});f.classList.toggle('off',vis.size>0)});ts.forEach(t=>io.observe(t))}
 {const hs=$('#hsub');if(hs)hs.textContent=CONFIG.heroSub||''}
 document.querySelectorAll('.sh,.facts li,.tools,footer>*').forEach(el=>{el.classList.add('rv2');el.style.setProperty('--rd',(el.matches('.facts li')?[...el.parentNode.children].indexOf(el)*90:0)+'ms');rvIO?rvIO.observe(el):el.classList.add('in')});
 function scanRev(){document.querySelectorAll('#revgrid .rvc:not(.rv2)').forEach((el,i)=>{el.style.setProperty('--rd',(i%3)*90+'ms');el.classList.add('rv2');rvIO?rvIO.observe(el):el.classList.add('in')})}

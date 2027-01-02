@@ -981,10 +981,10 @@ color:#e8c994;opacity:.72;text-shadow:0 1px 10px rgba(8,5,2,.9),0 0 18px rgba(8,
   try{
     var c=navigator.connection||{},et=(c.effectiveType||'');
     var px=Math.max(window.innerWidth||0,(window.screen&&screen.width)||0)*(window.devicePixelRatio||1);
-    var dl=(typeof c.downlink==='number')?c.downlink:null;
-    var rtt=(typeof c.rtt==='number')?c.rtt:null;
-    /* merge: weak or metered -> the still page. effectiveType alone missed his link, so downlink and rtt too */
-    if(c.saveData||/2g|3g/i.test(et)||(dl!==null&&dl>0&&dl<0.6)||(rtt!==null&&rtt>800)){noScrub=true}
+    /* merge: only an unambiguous signal pre-empts the film - data saver on, or a 2g-class link.
+       A phone on a good 4G link often still reports 3g, a low downlink or a high rtt; those used to
+       throw it into the still page and it never saw the film. The measured probe below is the judge. */
+    if(c.saveData||/2g/i.test(et)){noScrub=true}
     else{
       /* merge: intro.mp4 was never sent; the 1080 file is the intro at every width */
       /* merge: the scrub runs on the light copy, the sharp 1080 frame is drawn once the film rests */
